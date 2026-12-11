@@ -131,12 +131,15 @@ h1 {
 }
 
 .lead {
-  margin: 20px 0 0;
-  max-width: 30em;
-  font-size: clamp(18px, 2.4vw, 22px);
-  font-weight: 500;
-  line-height: 1.8;
-  color: var(--hero-text);
+  margin: 24px 0 0;
+  padding-left: 18px;
+  border-left: 4px solid var(--hero-accent);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.25);
 }
 
 @media (max-width: 720px) {
@@ -149,10 +152,14 @@ h1 {
   word-break: auto-phrase;
 }
 
+.nw {
+  white-space: nowrap;
+}
+
 .hl {
   color: var(--hero-accent);
   font-weight: 800;
-  background: linear-gradient(transparent 68%, rgb(94 234 212 / 0.28) 68%);
+  background: linear-gradient(transparent 66%, rgb(94 234 212 / 0.32) 66%);
   padding: 0 2px;
 }
 
