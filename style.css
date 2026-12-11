@@ -1,0 +1,278 @@
+:root {
+  --bg: #f7f7f5;
+  --surface: #ffffff;
+  --text: #1c1f23;
+  --muted: #5d636b;
+  --line: #e3e4e1;
+  --accent: #0f766e;
+  --accent-text: #ffffff;
+  --badge-bg: #fdf0d5;
+  --badge-text: #8a5a00;
+  --tag-bg: #eef1f0;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121417;
+    --surface: #1a1d21;
+    --text: #e8eaec;
+    --muted: #a0a6ad;
+    --line: #2c3036;
+    --accent: #2dd4bf;
+    --accent-text: #0b1f1d;
+    --badge-bg: #3a2f17;
+    --badge-text: #f5c66a;
+    --tag-bg: #23272c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+  line-height: 1.75;
+  font-size: 16px;
+  padding: 0 20px;
+}
+
+.site-header,
+main,
+.site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+.site-header {
+  padding: 64px 0 32px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- works ---------- */
+main {
+  display: grid;
+  gap: 20px;
+}
+
+.work {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.work-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+}
+
+.badge.subtle {
+  background: var(--tag-bg);
+  color: var(--muted);
+}
+
+.work h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.desc {
+  margin: 8px 0 0;
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.tags li {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--tag-bg);
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn:focus-visible,
+.contact a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  padding: 48px 0 40px;
+}
+
+.site-footer h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.contact a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact a:hover {
+  text-decoration: underline;
+}
+
+.contact span {
+  color: var(--muted);
+  font-weight: 400;
+  word-break: break-all;
+}
+
+.copy {
+  margin: 32px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 560px) {
+  body {
+    padding: 0 16px;
+  }
+
+  .site-header {
+    padding: 44px 0 24px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .work {
+    padding: 20px;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

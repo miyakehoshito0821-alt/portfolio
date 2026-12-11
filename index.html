@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三宅 星叶 | 作品集</title>
+  <meta name="description" content="ブートキャンプで設計から実装・運用まで手がけた3つの作品：AI 質問ポータル、書類処理エージェント、AWS の本番インフラ。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="三宅 星叶 | 作品集">
+  <meta property="og:description" content="ブートキャンプで設計から実装・運用まで手がけた3つの作品：AI 質問ポータル、書類処理エージェント、AWS の本番インフラ。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">Portfolio</p>
+    <h1>三宅 星叶</h1>
+    <p class="lead">ブートキャンプで、要件定義・設計から実装・テスト・運用まで手がけた作品です。</p>
+  </header>
+
+  <main>
+    <article class="work">
+      <div class="work-head">
+        <span class="num">01</span>
+        <span class="badge">Sprint 1 発表 1位</span>
+      </div>
+      <h2>Tenant-Portal</h2>
+      <p class="desc">入居ビルのマニュアル PDF だけを根拠に、ページつきで答えるテナント向けの AI 質問ポータル。</p>
+      <ul class="tags" aria-label="使った技術">
+        <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Claude API</li><li>Vercel</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://tenant-portal-peach.vercel.app" target="_blank" rel="noopener">サイトを見る</a>
+        <a class="btn" href="https://github.com/miyakehoshito0821-alt/Tenant-Portal" target="_blank" rel="noopener">リポジトリ</a>
+        <a class="btn" href="slides/tenant-portal.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・17枚</span></a>
+      </div>
+      <p class="note">サイトの入場にはテナントコードが必要です。画面は発表資料でご覧いただけます。</p>
+    </article>
+
+    <article class="work">
+      <div class="work-head">
+        <span class="num">02</span>
+      </div>
+      <h2>引合書整理エージェント</h2>
+      <p class="desc">形式がばらばらな引合書類を AI エージェントが読んで表にまとめ、規格表で検証する書類処理パイプライン。論文（MADP）をもとに設計。</p>
+      <ul class="tags" aria-label="使った技術">
+        <li>Claude Agent SDK</li><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint3" target="_blank" rel="noopener">リポジトリ</a>
+        <a class="btn" href="slides/document-pipeline.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・7枚</span></a>
+      </div>
+      <p class="note">ローカルの Docker で動かす構成のため、公開中のサイトはありません。</p>
+    </article>
+
+    <article class="work">
+      <div class="work-head">
+        <span class="num">03</span>
+        <span class="badge subtle">チーム開発・インフラ担当</span>
+      </div>
+      <h2>本番インフラ（AWS / Terraform）</h2>
+      <p class="desc">議事録タスク抽出アシスタントの本番環境を、AWS に Terraform で構築。GitHub Actions と OIDC でデプロイし、負荷試験まで実施。</p>
+      <ul class="tags" aria-label="使った技術">
+        <li>AWS（ECS・RDS・ALB）</li><li>Terraform</li><li>GitHub Actions</li><li>k6</li>
+      </ul>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint2" target="_blank" rel="noopener">リポジトリ</a>
+        <a class="btn" href="slides/infrastructure.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・14枚</span></a>
+      </div>
+      <p class="note">AWS の環境は現在止めているため、公開中のサイトはありません。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <h2>連絡先</h2>
+    <ul class="contact">
+      <li><a href="https://github.com/miyakehoshito0821-alt" target="_blank" rel="noopener">GitHub<span>@miyakehoshito0821-alt</span></a></li>
+    </ul>
+    <p class="copy">© 2026 三宅 星叶</p>
+  </footer>
+</body>
+</html>
