@@ -10,67 +10,123 @@
   <meta property="og:url" content="https://hoshito-portfolio.vercel.app/">
   <meta property="og:title" content="三宅 星叶 | 作品集">
   <meta property="og:description" content="ブートキャンプで設計から実装・運用まで手がけた3つの作品：AI 質問ポータル、書類処理エージェント、AWS の本番インフラ。">
+  <meta property="og:image" content="https://hoshito-portfolio.vercel.app/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <p class="eyebrow">Portfolio</p>
-    <h1>三宅 星叶</h1>
-    <p class="lead">ブートキャンプで、要件定義・設計から実装・テスト・運用まで手がけた作品です。</p>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Portfolio</p>
+      <h1>三宅 星叶</h1>
+      <p class="lead">ブートキャンプで、要件定義・設計から実装・テスト・運用まで手がけた作品です。</p>
+      <nav class="jump" aria-label="作品へ移動">
+        <a href="#tenant-portal">Tenant-Portal</a>
+        <a href="#document-pipeline">引合書整理エージェント</a>
+        <a href="#infrastructure">本番インフラ</a>
+      </nav>
+    </div>
   </header>
 
+  <section class="stats reveal" aria-label="数字で見る成果">
+    <dl>
+      <div class="stat">
+        <dt>Sprint 1 発表</dt>
+        <dd><span class="big">1</span>位</dd>
+        <dd class="cap">Tenant-Portal</dd>
+      </div>
+      <div class="stat">
+        <dt>自動テスト</dt>
+        <dd><span class="big">586</span>件</dd>
+        <dd class="cap">引合書整理エージェント</dd>
+      </div>
+      <div class="stat">
+        <dt>本番で耐えた負荷</dt>
+        <dd>毎秒 <span class="big">100</span>本</dd>
+        <dd class="cap">k6 で測定・応答 65 ms</dd>
+      </div>
+      <div class="stat">
+        <dt>設計の土台にした論文</dt>
+        <dd><span class="big">3</span>本</dd>
+        <dd class="cap">MADP ほか</dd>
+      </div>
+    </dl>
+  </section>
+
   <main>
-    <article class="work">
-      <div class="work-head">
-        <span class="num">01</span>
-        <span class="badge">Sprint 1 発表 1位</span>
+    <article class="work reveal" id="tenant-portal">
+      <a class="shot" href="slides/tenant-portal.pdf" data-deck="tenant-portal" data-count="17" data-start="1" data-title="Tenant-Portal 発表スライド">
+        <img src="images/tenant-portal.webp" width="960" height="540" alt="Tenant-Portal のテナント向け質問画面。回答の下に、根拠のマニュアルのページが表示されている" loading="lazy" decoding="async">
+        <span class="shot-label">スライドを見る</span>
+      </a>
+      <div class="body">
+        <div class="work-head">
+          <span class="num">01</span>
+          <span class="badge">Sprint 1 発表 1位</span>
+        </div>
+        <h2>Tenant-Portal</h2>
+        <p class="desc">入居ビルのマニュアル PDF だけを根拠に、ページつきで答えるテナント向けの AI 質問ポータル。</p>
+        <ul class="tags" aria-label="使った技術">
+          <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Claude API</li><li>Vercel</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://tenant-portal-peach.vercel.app" target="_blank" rel="noopener">サイトを見る</a>
+          <a class="btn" href="https://github.com/miyakehoshito0821-alt/Tenant-Portal" target="_blank" rel="noopener">リポジトリ</a>
+          <a class="btn" href="slides/tenant-portal.pdf" data-deck="tenant-portal" data-count="17" data-start="1" data-title="Tenant-Portal 発表スライド">発表資料<span class="meta">17枚</span></a>
+        </div>
+        <p class="note">サイトの入場にはテナントコードが必要です。画面は発表資料でご覧いただけます。</p>
       </div>
-      <h2>Tenant-Portal</h2>
-      <p class="desc">入居ビルのマニュアル PDF だけを根拠に、ページつきで答えるテナント向けの AI 質問ポータル。</p>
-      <ul class="tags" aria-label="使った技術">
-        <li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Claude API</li><li>Vercel</li>
-      </ul>
-      <div class="links">
-        <a class="btn primary" href="https://tenant-portal-peach.vercel.app" target="_blank" rel="noopener">サイトを見る</a>
-        <a class="btn" href="https://github.com/miyakehoshito0821-alt/Tenant-Portal" target="_blank" rel="noopener">リポジトリ</a>
-        <a class="btn" href="slides/tenant-portal.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・17枚</span></a>
-      </div>
-      <p class="note">サイトの入場にはテナントコードが必要です。画面は発表資料でご覧いただけます。</p>
     </article>
 
-    <article class="work">
-      <div class="work-head">
-        <span class="num">02</span>
+    <article class="work reveal" id="document-pipeline">
+      <a class="shot" href="slides/document-pipeline.pdf" data-deck="document-pipeline" data-count="15" data-start="1" data-title="論文から設計した書類処理パイプライン">
+        <img src="images/document-pipeline.webp" width="960" height="540" alt="6 段のパイプラインの図。解釈と順序は LLM、照合・回数・完了判定・防御はプログラムが受け持つ" loading="lazy" decoding="async">
+        <span class="shot-label">スライドを見る</span>
+      </a>
+      <div class="body">
+        <div class="work-head">
+          <span class="num">02</span>
+        </div>
+        <h2>引合書整理エージェント</h2>
+        <p class="desc">形式がばらばらな引合書類を AI エージェントが読んで表にまとめ、規格表で検証する書類処理パイプライン。論文（MADP）をもとに設計。</p>
+        <ul class="tags" aria-label="使った技術">
+          <li>Claude Agent SDK</li><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint3" target="_blank" rel="noopener">リポジトリ</a>
+          <a class="btn" href="slides/document-pipeline.pdf" data-deck="document-pipeline" data-count="15" data-start="1" data-title="論文から設計した書類処理パイプライン">発表資料<span class="meta">15枚</span></a>
+        </div>
+        <p class="note">ローカルの Docker で動かす構成のため、公開中のサイトはありません。</p>
       </div>
-      <h2>引合書整理エージェント</h2>
-      <p class="desc">形式がばらばらな引合書類を AI エージェントが読んで表にまとめ、規格表で検証する書類処理パイプライン。論文（MADP）をもとに設計。</p>
-      <ul class="tags" aria-label="使った技術">
-        <li>Claude Agent SDK</li><li>Python</li><li>FastAPI</li><li>Next.js</li><li>PostgreSQL</li><li>Docker</li>
-      </ul>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint3" target="_blank" rel="noopener">リポジトリ</a>
-        <a class="btn" href="slides/document-pipeline.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・15枚</span></a>
-      </div>
-      <p class="note">ローカルの Docker で動かす構成のため、公開中のサイトはありません。</p>
     </article>
 
-    <article class="work">
-      <div class="work-head">
-        <span class="num">03</span>
-        <span class="badge subtle">チーム開発・インフラ担当</span>
+    <article class="work reveal" id="infrastructure">
+      <a class="shot" href="slides/infrastructure.pdf" data-deck="infrastructure" data-count="15" data-start="1" data-title="本番インフラをどう作り、どう動かしたか">
+        <img src="images/infrastructure.webp" width="960" height="540" alt="全体の構成図。ブラウザから ALB、ECS のタスク、RDS へつながり、SSM・ECR・CloudWatch を使う" loading="lazy" decoding="async">
+        <span class="shot-label">スライドを見る</span>
+      </a>
+      <div class="body">
+        <div class="work-head">
+          <span class="num">03</span>
+          <span class="badge subtle">チーム開発・インフラ担当</span>
+        </div>
+        <h2>本番インフラ（AWS / Terraform）</h2>
+        <p class="desc">議事録タスク抽出アシスタントの本番環境を、AWS に Terraform で構築。GitHub Actions と OIDC でデプロイし、負荷試験まで実施。</p>
+        <ul class="tags" aria-label="使った技術">
+          <li>AWS（ECS・RDS・ALB）</li><li>Terraform</li><li>GitHub Actions</li><li>k6</li>
+        </ul>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint2" target="_blank" rel="noopener">リポジトリ</a>
+          <a class="btn" href="slides/infrastructure.pdf" data-deck="infrastructure" data-count="15" data-start="1" data-title="本番インフラをどう作り、どう動かしたか">発表資料<span class="meta">15枚</span></a>
+        </div>
+        <p class="note">AWS の環境は現在止めているため、公開中のサイトはありません。</p>
       </div>
-      <h2>本番インフラ（AWS / Terraform）</h2>
-      <p class="desc">議事録タスク抽出アシスタントの本番環境を、AWS に Terraform で構築。GitHub Actions と OIDC でデプロイし、負荷試験まで実施。</p>
-      <ul class="tags" aria-label="使った技術">
-        <li>AWS（ECS・RDS・ALB）</li><li>Terraform</li><li>GitHub Actions</li><li>k6</li>
-      </ul>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/miyakehoshito0821-alt/sprint2" target="_blank" rel="noopener">リポジトリ</a>
-        <a class="btn" href="slides/infrastructure.pdf" target="_blank" rel="noopener">発表資料<span class="meta">PDF・15枚</span></a>
-      </div>
-      <p class="note">AWS の環境は現在止めているため、公開中のサイトはありません。</p>
     </article>
   </main>
 
@@ -81,5 +137,20 @@
     </ul>
     <p class="copy">© 2026 三宅 星叶</p>
   </footer>
+
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <p id="viewer-title" class="viewer-title"></p>
+      <p class="viewer-count" aria-live="polite"></p>
+      <a class="viewer-pdf" href="#" target="_blank" rel="noopener">PDF</a>
+      <button type="button" class="viewer-close" aria-label="閉じる">×</button>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" class="viewer-nav prev" aria-label="前のスライド">‹</button>
+      <img class="viewer-img" src="data:," alt="">
+      <button type="button" class="viewer-nav next" aria-label="次のスライド">›</button>
+    </div>
+    <div class="viewer-progress" aria-hidden="true"><span></span></div>
+  </dialog>
 </body>
 </html>
